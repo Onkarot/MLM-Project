@@ -1,0 +1,34 @@
+{% extends "base.html" %} 
+{% block content %}
+<h2>MLM Downline Tree for: {{ tree_root_user.full_name }}</h2>
+<p>Your Total Earned Wallet Balance: ₹{{ total_earnings }}</p>
+
+{% if tree_root_user.id == request.user.id %}
+    <p>Viewing your own downline. Root Level: You</p>
+{% else %}
+    <p>Viewing **{{ tree_root_user.full_name }}**'s downline (Click on their name to return to your main dashboard view or their referrer to go up)</p>
+    {% endif %}
+
+
+{% load static %}
+
+<style>
+/* Simple CSS for a nested list view (Responsiveness is not required) */
+.tree-container { margin-left: 20px; }
+.tree-node { 
+    list-style: none; 
+    border-left: 1px solid #ccc;
+    padding-left: 10px;
+}
+.member-info a {
+    text-decoration: none;
+    font-weight: bold;
+    color: blue;
+}
+</style>
+
+<div class="tree-container">
+    {% include "mlm/downline_subtree.html" with downlines=downline_tree %}
+</div>
+
+{% endblock %}

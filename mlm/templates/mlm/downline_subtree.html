@@ -1,0 +1,23 @@
+{% load static %}
+{% for member in downlines %}
+<ul class="tree-node">
+    <li>
+        <div class="member-info">
+            <a href="{% url 'downline_tree' member.id %}">
+                Lvl {{ member.level }}: {{ member.full_name }}
+            </a>
+            (Rank {{ member.rank }})
+        </div>
+        
+        {% if member.children %}
+            {% include "mlm/downline_subtree.html" with downlines=member.children %}
+        {% endif %}
+    </li>
+</ul>
+{% empty %}
+    {% if not downlines and tree_root_user.id == request.user.id %}
+        <p>You have no downline members yet.</p>
+    {% elif not downlines %}
+         <p>**{{ tree_root_user.full_name }}** has no direct downline members within the 3-level view.</p>
+    {% endif %}
+{% endfor %}

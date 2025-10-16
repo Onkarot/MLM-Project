@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+    <h1>User Login</h1>
+
+    {% if form.errors %}
+        <p style="color: red;">Your email and password didn't match. Please try again.</p>
+    {% endif %}
+
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <table>
+            {{ form.as_table }} 
+        </table>
+
+        <input type="submit" value="Login">
+        <input type="hidden" name="next" value="{{ next }}"> 
+    </form>
+
+    <p>New user? <a href="{% url 'register' %}">Register here</a></p>
+</body>
+</html>
